@@ -12,7 +12,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
   seed: 42,
 });
 
-export function generateHeightmap(settings = {}) {
+export function generateRawHeightmap(settings = {}) {
   if (typeof settings !== 'object' || settings === null || Array.isArray(settings)) {
     throw new TypeError('settings must be an object');
   }
@@ -52,8 +52,6 @@ export function generateHeightmap(settings = {}) {
   }
 
   const raw = new Float64Array(width * height);
-  let min = Infinity;
-  let max = -Infinity;
   for (let y = 0; y < height; y++) {
     const sampleY = (y + offsetY) / scale;
     for (let x = 0; x < width; x++) {
@@ -63,9 +61,18 @@ export function generateHeightmap(settings = {}) {
         elevation += sample(sampleX * layer.frequency, sampleY * layer.frequency) * layer.amplitude;
       }
       raw[y * width + x] = elevation;
-      min = Math.min(min, elevation);
-      max = Math.max(max, elevation);
     }
+  }
+  return raw;
+}
+
+export function generateHeightmap(settings = {}) {
+  const raw = generateRawHeightmap(settings);
+  let min = Infinity;
+  let max = -Infinity;
+  for (const elevation of raw) {
+    min = Math.min(min, elevation);
+    max = Math.max(max, elevation);
   }
 
   const result = new Float32Array(raw.length);

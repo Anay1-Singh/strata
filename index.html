@@ -15,7 +15,7 @@
       body { margin: 0; }
 
       main {
-        width: min(calc(100% - 2rem), 32rem);
+        width: min(calc(100% - 2rem), 64rem);
         margin: clamp(2rem, 8vh, 6rem) auto;
       }
 
@@ -26,6 +26,15 @@
       }
 
       p { margin: 0 0 1.5rem; color: #b8c0bd; }
+
+      .maps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+        gap: 1.25rem;
+      }
+
+      figure { margin: 0; }
+      figcaption { margin-bottom: 0.5rem; color: #b8c0bd; }
 
       canvas {
         display: block;
@@ -43,6 +52,7 @@
         align-items: end;
         gap: 0.75rem;
         margin-top: 1rem;
+        max-width: 24rem;
       }
 
       label {
@@ -71,10 +81,20 @@
   <body>
     <main>
       <h1>Strata</h1>
-      <p>Seeded terrain heightmap</p>
-      <canvas width="128" height="128" role="img" aria-label="Grayscale heightmap">
-        Your browser does not support canvas.
-      </canvas>
+      <div class="maps">
+        <figure>
+          <figcaption>Elevation</figcaption>
+          <canvas id="heightmap" width="128" height="128" role="img" aria-label="Grayscale heightmap">
+            Your browser does not support canvas.
+          </canvas>
+        </figure>
+        <figure>
+          <figcaption>Biomes</figcaption>
+          <canvas id="biome-map" width="128" height="128" role="img" aria-label="Color biome map">
+            Your browser does not support canvas.
+          </canvas>
+        </figure>
+      </div>
       <form>
         <label for="seed">
           Seed

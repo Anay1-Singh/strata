@@ -1,15 +1,30 @@
 import { validateSeed } from './noise/prng.js';
+import { BIOME_COLORS } from './render/colors.js';
+import { generateBiomeMap } from './terrain/biomeMap.js';
 import { DEFAULT_SETTINGS, generateHeightmap } from './terrain/heightmap.js';
 
-const canvas = document.querySelector('canvas');
+const heightCanvas = document.querySelector('#heightmap');
+const biomeCanvas = document.querySelector('#biome-map');
 const form = document.querySelector('form');
 const seedInput = document.querySelector('#seed');
 const message = document.querySelector('#message');
-const context = canvas.getContext('2d');
 const { width, height } = DEFAULT_SETTINGS;
 
-canvas.width = width;
-canvas.height = height;
+function draw(canvas, values, colorAt) {
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext('2d');
+  const pixels = context.createImageData(width, height);
+  for (let i = 0; i < values.length; i++) {
+    const [red, green, blue] = colorAt(values[i]);
+    const channel = i * 4;
+    pixels.data[channel] = red;
+    pixels.data[channel + 1] = green;
+    pixels.data[channel + 2] = blue;
+    pixels.data[channel + 3] = 255;
+  }
+  context.putImageData(pixels, 0, 0);
+}
 
 function render(seedText) {
   const seed = seedText.trim() === '' ? NaN : Number(seedText);
@@ -21,17 +36,14 @@ function render(seedText) {
   }
 
   const elevations = generateHeightmap({ seed });
-  const pixels = context.createImageData(width, height);
-  for (let i = 0; i < elevations.length; i++) {
-    const gray = Math.round(elevations[i] * 255);
-    const channel = i * 4;
-    pixels.data[channel] = gray;
-    pixels.data[channel + 1] = gray;
-    pixels.data[channel + 2] = gray;
-    pixels.data[channel + 3] = 255;
-  }
-  context.putImageData(pixels, 0, 0);
-  canvas.setAttribute('aria-label', `Grayscale heightmap for seed ${seed}`);
+  const { biomes } = generateBiomeMap({ seed });
+  draw(heightCanvas, elevations, (value) => {
+    const gray = Math.round(value * 255);
+    return [gray, gray, gray];
+  });
+  draw(biomeCanvas, biomes, (code) => BIOME_COLORS[code]);
+  heightCanvas.setAttribute('aria-label', `Grayscale heightmap for seed ${seed}`);
+  biomeCanvas.setAttribute('aria-label', `Color biome map for seed ${seed}`);
   message.textContent = '';
   return true;
 }
