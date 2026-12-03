@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "seed": 42,
+  "scale": 48,
+  "octaves": 4,
+  "persistence": 0.5,
+  "lacunarity": 2,
+  "waterLevel": 0.4441410665609512,
+  "mountainLevel": 0.5698552560224537
+}

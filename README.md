@@ -16,6 +16,18 @@ npm run build
 
 The preview starts at seed 42. Enter another seed and select **Generate** to update both maps. The seed is stored in the page URL for repeat visits.
 
+## Example worlds
+
+Import either settings file to recreate the corresponding world. The edited world uses the persistence cap of `0.6` and raises the water cutoff to `0.48`.
+
+| Export | Default world, seed 42 | Edited world, seed 9573283 |
+| --- | --- | --- |
+| Settings JSON | [180 bytes](docs/examples/default-world.json) | [159 bytes](docs/examples/edited-world.json) |
+| Elevation PNG, 128 × 128 | [15,666 bytes](docs/examples/default-elevation-128.png) | [21,407 bytes](docs/examples/edited-elevation-128.png) |
+| Elevation PNG, 512 × 512 | [30,500 bytes](docs/examples/default-elevation-512.png) | [40,738 bytes](docs/examples/edited-elevation-512.png) |
+| Biomes PNG, 128 × 128 | [4,842 bytes](docs/examples/default-biomes-128.png) | [6,690 bytes](docs/examples/edited-biomes-128.png) |
+| Biomes PNG, 512 × 512 | [14,342 bytes](docs/examples/default-biomes-512.png) | [17,362 bytes](docs/examples/edited-biomes-512.png) |
+
 ## Heightmaps
 
 `generateHeightmap(settings)` in `src/terrain/heightmap.js` returns a row-major `Float32Array`. A cell at `(x, y)` is stored at `y * width + x`. Omitted settings use these defaults:
