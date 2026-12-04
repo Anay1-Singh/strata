@@ -10,13 +10,14 @@ export const BIOME = Object.freeze({
 });
 
 export const BIOME_THRESHOLDS = Object.freeze({
-  waterElevation: 0.30,
-  beachElevation: 0.34,
-  snowElevation: 0.80,
-  mountainElevation: 0.65,
-  coldTemperature: 0.35,
-  dryMoisture: 0.40,
-  forestMoisture: 0.60,
+  // Each cutoff is the median of its per-seed percentiles.
+  waterElevation: 0.4441410665609512, // Elevation P20
+  beachElevation: 0.4554256906186994, // Elevation P25
+  snowElevation: 0.5856446779254489, // Elevation P90
+  mountainElevation: 0.5698552560224537, // Elevation P85
+  coldTemperature: 0.4557879058592244, // Temperature P25
+  dryMoisture: 0.4556669759256904, // Moisture P25
+  forestMoisture: 0.5443335317102445, // Moisture P75
 });
 
 const thresholdNames = Object.keys(BIOME_THRESHOLDS);

@@ -59,14 +59,14 @@ test('extending the grid changes raw extrema but preserves the overlapping field
 test('threshold overrides only reclassify cells in the changed elevation band', () => {
   const settings = { width: 64, height: 64, seed: 42 };
   const before = generateBiomeMap(settings);
-  const waterElevation = 0.40;
+  const waterElevation = (BIOME_THRESHOLDS.waterElevation + BIOME_THRESHOLDS.beachElevation) / 2;
   const after = generateBiomeMap(settings, { ...BIOME_THRESHOLDS, waterElevation });
   let changed = 0;
   for (let i = 0; i < before.biomes.length; i++) {
     const elevation = before.elevation[i];
     if (elevation >= BIOME_THRESHOLDS.waterElevation && elevation < waterElevation) {
       expect(after.biomes[i]).toBe(BIOME.WATER);
-      expect(before.biomes[i]).not.toBe(BIOME.WATER);
+      expect(before.biomes[i]).toBe(BIOME.BEACH);
       changed++;
     } else {
       expect(after.biomes[i]).toBe(before.biomes[i]);
