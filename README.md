@@ -2,6 +2,8 @@
 
 Strata generates deterministic terrain and displays the grayscale elevation and color biome maps side by side.
 
+**Live preview:** [strata-lyart.vercel.app](https://strata-lyart.vercel.app)
+
 ## Setup
 
 Use Node.js 24 and npm.
